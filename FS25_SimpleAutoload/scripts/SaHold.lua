@@ -5,12 +5,12 @@
 -- level is what the mouse plan for step 7 would have moved (not chosen: step 7 unloads to a place, SaUnload).
 --
 -- Two ways of holding (SaHold.howFor picks one):
---   HOW_KINEMATIC  one physics part (pallets, bales): the game's own mountKinematic, as the old mod did [proven].
+--   HOW_KINEMATIC  one physics part (pallets, bales): the game's own mountKinematic, as our first version did [proven].
 --   HOW_PARTS      more than one part (a big bag: the bag and its lifting loops, joined by a springy joint). D11
 --                  option 1, Surfin 2026-11-29: the first part is held still under the level like a pallet, the other
 --                  parts stay loose on the object's own joint, so the loops swing a little. The base game's
 --                  mountKinematic must never be used for this: it takes the first part out of physics on its own,
---                  which destroys the inner joint for good (the stretch of the old mod). Here the whole object goes
+--                  which destroys the inner joint for good (the stretch of our first version). Here the whole object goes
 --                  out of physics and back in the vehicle's own way (Vehicle:removeFromPhysics / addToPhysics),
 --                  which rebuilds the joint. [read 2026-11-29, Vehicle.lua; to be proven by step 2 check 6]
 --
@@ -19,10 +19,10 @@
 -- by SaHoldEvent and by the trailer's join stream, nowhere else (D8: if multiplayer needs rework at step 10a, it is
 -- in that one function).
 --
--- Carried over from the old mod (by name): getLevel, rescueFromLevel, deleteLevelNode, setTrainCollision,
+-- From our first version (by name): getLevel, rescueFromLevel, deleteLevelNode, setTrainCollision,
 -- holdPallet (now SaHold.hold), cleanupSlot, releasePallet (now SaHold.releaseSlot).
 -- Step 4 (the second half of this file): loading - where a thing goes (SaStack), holding it there, and keeping the
--- list right (prune, the delete listener, the physics overrides). Carried over: prefersTurn, stackOf, findSlot,
+-- list right (prune, the delete listener, the physics overrides). From our first version: prefersTurn, stackOf, findSlot,
 -- mountPallet (now SaHold.load), pruneMounted (now SaHold.prune), countMounted (now SaHold.count); deleteState is
 -- SaHold.onTrailerDelete (step 2).
 -- Step 6: a held bale is out of the game's own saving while held (SaLoadObject.setHeldSaving in hold and cleanupSlot)
@@ -68,7 +68,7 @@ function SaHold.heldPartIndex(object)
 end
 
 -- ---------------------------------------------------------------------------------------------------------
--- Levels (carried over: getLevel, deleteLevelNode)
+-- Levels (from our first version: getLevel, deleteLevelNode)
 
 -- The level whose node sits at x, y, z in the trailer's root-node frame, made if there is none. In step 4 the caller
 -- works this spot out from the loading area (its corner, at the height of the layer); the level's place is sent to
@@ -90,7 +90,7 @@ function SaHold.getLevel(vehicle, x, y, z)
 end
 
 -- Deletes a level node, but only when nothing is linked under it any more: a node that still has a child (a thing
--- that could not be given back) is left alone, which wastes a node and loses nothing. (Carried over.)
+-- that could not be given back) is left alone, which wastes a node and loses nothing. (From our first version.)
 function SaHold.deleteLevelNode(level)
     if level.node ~= nil and entityExists(level.node) then
         if getNumOfChildren(level.node) == 0 then
@@ -165,7 +165,7 @@ function SaHold.partPoses(object, node, x, y, z, rx, ry, rz)
 end
 
 -- ---------------------------------------------------------------------------------------------------------
--- Collision with the hitched train (carried over: setTrainCollision)
+-- Collision with the hitched train (from our first version: setTrainCollision)
 
 -- Mountable:mountKinematic only switches off collision with the trailer's own part. The tractor (and anything else
 -- hitched on) would still push against the held thing, so the same is done for every dynamic part of the whole
@@ -336,7 +336,7 @@ function SaHold.hold(vehicle, object, levelX, levelY, levelZ, x, y, z, rx, ry, r
     return true
 end
 
--- What is left to undo once a thing has stopped being held, by us or by someone else (carried over: cleanupSlot).
+-- What is left to undo once a thing has stopped being held, by us or by someone else (from our first version: cleanupSlot).
 -- (Step 4 added the delete listener; step 6 setHeldSaving. Step 7 needs no ghost: nothing moves while it is shown.)
 function SaHold.cleanupSlot(object, slot)
     SaHold.watchDelete(slot.trailer, object, false)
@@ -346,7 +346,7 @@ function SaHold.cleanupSlot(object, slot)
     end
 end
 
--- Let a held thing go back to being loose, where it is (carried over: releasePallet).
+-- Let a held thing go back to being loose, where it is (from our first version: releasePallet).
 function SaHold.releaseSlot(object, slot)
     SaHold.cleanupSlot(object, slot)
     if not object.isDeleted and object.dynamicMountType == MountableObject.MOUNT_TYPE_KINEMATIC then
@@ -474,7 +474,7 @@ end
 
 -- Before a level node is deleted, anything still linked under it is put back in the world where it stands:
 -- deleting the node would delete the thing with it. A thing can be linked there and not held by us when the
--- belts took it over, for one. (Carried over: rescueFromLevel, now for every part.)
+-- belts took it over, for one. (From our first version: rescueFromLevel, now for every part.)
 function SaHold.rescueFromLevel(object, level)
     if object.isDeleted or level == nil or level.node == nil or not entityExists(level.node) then
         return
@@ -819,7 +819,7 @@ function SaHold.isUpright(vehicle)
 end
 
 -- How round bales go on this trailer: on end (true) or on their side (false). Set per trailer by the orientation
--- key (step 5); starts as SaConfig.ROUND_BALES_ON_END. (Carried over: roundOnEndFor.)
+-- key (step 5); starts as SaConfig.ROUND_BALES_ON_END. (From our first version: roundOnEndFor.)
 function SaHold.roundOnEndFor(vehicle)
     local spec = SaSpec.get(vehicle)
     if spec == nil then
@@ -829,7 +829,7 @@ function SaHold.roundOnEndFor(vehicle)
 end
 
 -- Whether a thing fits more of itself on the deck turned a quarter turn: how many fit in rows across and along the
--- deck each way round. A tie keeps it the way it lies (no turn). (Carried over.)
+-- deck each way round. A tie keeps it the way it lies (no turn). (From our first version.)
 function SaHold.prefersTurn(area, size)
     local function capacity(across, along)
         if across <= 0 or along <= 0 then
@@ -842,7 +842,7 @@ end
 
 -- The trailer's load as a SaStack, made from the held things' places the first time it is needed (and again after
 -- anything was let go or the area's size changed). A thing held without a place in the stack (saHoldTest) is left
--- out; it is counted in spec.stack.unplaced so saLoad can say so. (Carried over: stackOf.)
+-- out; it is counted in spec.stack.unplaced so saLoad can say so. (From our first version: stackOf.)
 function SaHold.stackOf(vehicle)
     local spec = SaSpec.get(vehicle)
     local area = spec.area
@@ -874,7 +874,7 @@ end
 -- whether it is odd-shaped; or nil when there is no room.
 -- keepOffDeck: an odd-shaped pallet must not go on the deck (flat ones are about that should go under it).
 -- maxHeight: leave nil for the area's load height (a larger one only asks whether the load height is what stops it).
--- (Carried over: findSlot.)
+-- (From our first version: findSlot.)
 function SaHold.findSlot(vehicle, object, keepOffDeck, maxHeight, onEnd)
     local spec = SaSpec.get(vehicle)
     local area = spec.area
@@ -926,7 +926,7 @@ end
 -- Loading one thing
 
 -- Load one thing onto the trailer: find its place, hold it there, note its place in the stack. Server only.
--- Returns true, or false and why (for the log). keepOffDeck as in findSlot. (Carried over: mountPallet.)
+-- Returns true, or false and why (for the log). keepOffDeck as in findSlot. (From our first version: mountPallet.)
 function SaHold.load(vehicle, object, keepOffDeck)
     local spec = SaSpec.get(vehicle)
     if spec == nil or not vehicle.isServer then
@@ -958,7 +958,7 @@ function SaHold.load(vehicle, object, keepOffDeck)
     -- sideways, and its bottom is heightOffset above the node (a bale: no offsets, and its node is its middle, so
     -- heightOffset is minus half its height). So the node goes at the level's height, less the bottom offset.
     -- Turned a quarter turn about the up axis, the box's width lies along the deck and its length across it, and the
-    -- offset vector turns with it: (widthOffset, lengthOffset) becomes (lengthOffset, -widthOffset). (Carried over.)
+    -- offset vector turns with it: (widthOffset, lengthOffset) becomes (lengthOffset, -widthOffset). (From our first version.)
     -- A big bag (D11): the size box is in its root frame, and its root is its held part (the bag, component 1, in
     -- data/objects/bigBag/bigBag.xml), so the same numbers place it.
     local widthOffset, lengthOffset = size.widthOffset or 0, size.lengthOffset or 0
@@ -1022,7 +1022,7 @@ end
 -- odd-shaped ones last, so they end up on top: in a first pass an odd-shaped one only goes on top of something while
 -- flat ones are about; if nothing at all could be loaded that way, a second pass lets it on the deck too.
 -- Returns true and the thing loaded, or false, nil and the reasons (one per kind tried).
--- (Carried over: the choosing part of the old pickup loop in SA.updateTrailer. It is here, not in SaPickup (step 5),
+-- (From our first version: the choosing part of the old pickup loop in SA.updateTrailer. It is here, not in SaPickup (step 5),
 -- because saLoad needs it now; step 5's pickup calls it with the things in its trigger boxes.)
 function SaHold.loadNext(vehicle, candidates)
     local spec = SaSpec.get(vehicle)
@@ -1109,7 +1109,7 @@ end
 
 -- A held thing that was deleted, or taken off by someone else (its mount type is no longer "kinematic": a front
 -- loader grabbed it, the belts took it), is let go and its place freed. Server only. Returns how many.
--- (Carried over: pruneMounted. Each one goes through SaHold.release, so every player is told and its level is
+-- (From our first version: pruneMounted. Each one goes through SaHold.release, so every player is told and its level is
 -- removed when nothing else stands on it.)
 function SaHold.prune(vehicle, quiet)
     local spec = SaSpec.get(vehicle)

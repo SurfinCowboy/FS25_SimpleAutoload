@@ -16,7 +16,7 @@ SaConfig.SETTINGS_DIR = SaConfig.SETTINGS_DIR or g_currentModSettingsDirectory
 -- what was saved under the old one is read when there is nothing under the new one yet (SaSave.read, loadSettings).
 SaConfig.OLD_MOD_NAME = "FS25_SimpleAutoload"
 
--- The old name, or nil when it is this mod's own name or the old mod is in the game too (then its things are its own).
+-- The old name, or nil when it is this mod's own name or our first version is in the game too (then its things are its own).
 function SaConfig.oldName()
     if SaConfig.MOD_NAME == SaConfig.OLD_MOD_NAME
         or (g_modIsLoaded ~= nil and g_modIsLoaded[SaConfig.OLD_MOD_NAME]) then
@@ -53,8 +53,8 @@ function SaConfig.log(fmt, ...)
 end
 
 -- Log each time a trailer's pickup key is made, with its F1 text (so the F1 help can be checked from the log).
--- A dev switch: off for the release (step 10).
-SaConfig.KEY_LOG = true
+-- A dev switch, off in the release.
+SaConfig.KEY_LOG = false
 
 -- ---------------------------------------------------------------------------------------------------------
 -- The loading area (BUILD_PLAN step 3)
@@ -66,7 +66,7 @@ SaConfig.KEY_LOG = true
 -- always wins. To see detection on such a trailer, take its entry out of loadAreas.xml (saDetect shows both anyway).
 SaConfig.USE_UAL_IMPORT = true
 
--- How high a load may reach above the floor of a detected area, in metres (the old mod's LOAD_HEIGHT). An area from
+-- How high a load may reach above the floor of a detected area, in metres (our first version's LOAD_HEIGHT). An area from
 -- UAL's file or from loadAreas.xml brings its own height.
 SaConfig.LOAD_HEIGHT = 4.0
 
@@ -82,7 +82,7 @@ SaConfig.DETECT_RETRY_MS = 500
 SaConfig.DETECT_WAIT_MS = 30000
 
 -- ---------------------------------------------------------------------------------------------------------
--- Loading and stacking (BUILD_PLAN step 4; the old mod's numbers, carried over)
+-- Loading and stacking (BUILD_PLAN step 4; our first version's numbers)
 
 -- How much lower than a thing's resting height the surface under one of its corners (or its middle) may be, in
 -- metres. More than that and it would hang over a gap, so it is not put there.
@@ -110,7 +110,7 @@ SaConfig.BALE_GAP = 0.05
 SaConfig.SHAPE_FLAT_SHARE = 0.45
 SaConfig.SHAPE_FLAT_BAND = 0.08
 -- Kinds known before any scan (file name -> "flat" or "odd"); a scan or saShape is only needed for others. Plain data,
--- carried over from the old mod.
+-- from our first version.
 SaConfig.DEFAULT_SHAPES = {
     ["barrelPallet.xml"] = "flat",
     ["Palette_Tischler_Bienenstock.xml"] = "flat",
@@ -127,15 +127,15 @@ SaConfig.CLOSED_TOP = 1000
 -- switches off collision with a vehicle hitched on since (the old once-a-second refresh).
 SaConfig.REFRESH_MS = 1000
 
--- One log line for every thing loaded (where it went). A dev switch: off for the release (step 10).
-SaConfig.LOAD_LOG = true
+-- One log line for every thing loaded (where it went). A dev switch, off in the release.
+SaConfig.LOAD_LOG = false
 
 -- (step 6) After loading a savegame, how long a held thing may take to turn up (or to be free) before it is left
 -- loose instead, in milliseconds.
 SaConfig.RESTORE_WAIT_MS = 10000
 
 -- ---------------------------------------------------------------------------------------------------------
--- Drive-by pickup (BUILD_PLAN step 5; the old mod's numbers, carried over)
+-- Drive-by pickup (BUILD_PLAN step 5; our first version's numbers)
 
 -- How far out from the loading area the loading boxes reach, in metres (each side box is this wide, the rear box
 -- this long, and the front box reaches this far past the nose of the train).
@@ -149,8 +149,8 @@ SaConfig.RING_GAP = 0.25
 SaConfig.LOAD_INTERVAL = 200
 -- No pickup above this speed (the game's lastSpeedReal), or nil for no limit (Surfin: bales loaded at about 50 mph, B7).
 SaConfig.MAX_SPEED = nil
--- One log line for each thing that enters or leaves a box. A dev switch: off for the release (step 10).
-SaConfig.RING_LOG = true
+-- One log line for each thing that enters or leaves a box. A dev switch, off in the release.
+SaConfig.RING_LOG = false
 
 -- ---------------------------------------------------------------------------------------------------------
 -- Unloading (step 7)
@@ -167,8 +167,8 @@ SaConfig.QUICK_UNLOAD_MAX_KMH = 3
 -- While an outline is shown, the trailer's own fold key (X on most) cancels instead of folding. false: X folds as
 -- always and only trailers without a fold on X get an X to cancel.
 SaConfig.FOLD_KEY_CANCELS = true
--- One log line per thing unloaded or moved down. A dev switch: off for the release (step 10).
-SaConfig.UNLOAD_LOG = true
+-- One log line per thing unloaded or moved down. A dev switch, off in the release.
+SaConfig.UNLOAD_LOG = false
 
 -- ---------------------------------------------------------------------------------------------------------
 -- Which trailers are left out as log carriers and train wagons (BUILD_PLAN 3.1 rule 3, 3.3, 5.7 point 4).
@@ -212,7 +212,7 @@ SaConfig.SETTLE_TURN = 0.1
 SaConfig.SETTLE_QUIET_MS = 500
 SaConfig.SETTLE_MAX_MS = 5000
 -- A strapped thing is taken back into its place on the load when no belt holds it any more and it is within this
--- many metres of that place (the old mod's STRAP_TAKE_BACK); farther, it is left loose where it lies.
+-- many metres of that place (our first version's STRAP_TAKE_BACK); farther, it is left loose where it lies.
 SaConfig.STRAP_TAKE_BACK = 0.3
 -- How far from its place a strapped thing may be and still count as "still" (dev check saBelts check, and the
 -- settled line; the step 8 done-when).

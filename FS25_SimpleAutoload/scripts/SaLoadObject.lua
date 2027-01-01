@@ -10,7 +10,7 @@
 -- two settings files palletShapes.xml and stackSteps.xml.
 --
 -- Round bales: whether one stands on end or lies on its side is the trailer's choice (SaHold.roundOnEndFor), so every
--- function below that depends on it takes it as an argument, onEnd (nil: SaConfig.ROUND_BALES_ON_END). The old mod
+-- function below that depends on it takes it as an argument, onEnd (nil: SaConfig.ROUND_BALES_ON_END). Our first version
 -- kept it in one global field (SA.roundOnEnd), set by whoever loaded last.
 
 SaLoadObject = SaLoadObject or {}
@@ -21,7 +21,7 @@ SaLoadObject.TYPE_PALLET = 1
 SaLoadObject.TYPE_BALE = 2
 SaLoadObject.TYPE_NAMES = { [1] = "pallet", [2] = "bale" }
 
--- (Carried over from the old mod.)
+-- (From our first version.)
 function SaLoadObject.isBale(object)
     return object ~= nil and Bale ~= nil and object.isa ~= nil and object.nodeId ~= nil and object.isRoundbale ~= nil
         and object:isa(Bale)
@@ -41,13 +41,13 @@ function SaLoadObject.typeOf(object)
     return nil
 end
 
--- The node of a load object: a pallet's rootNode, a bale's nodeId. (Carried over.)
+-- The node of a load object: a pallet's rootNode, a bale's nodeId. (From our first version.)
 function SaLoadObject.nodeOf(object)
     return object.rootNode or object.nodeId
 end
 
 -- The physics body that is held: a pallet's mountable part (Mountable:onLoad sets componentNode, the first part
--- unless the pallet's XML names a mount trigger), a bale's node. (Carried over.)
+-- unless the pallet's XML names a mount trigger), a bale's node. (From our first version.)
 function SaLoadObject.bodyOf(object)
     local spec = object.spec_mountable
     if spec ~= nil then
@@ -57,7 +57,7 @@ function SaLoadObject.bodyOf(object)
 end
 
 -- The parts whose collision is switched: a pallet's components, a bale's one node, each as { node = ... }.
--- (Carried over.)
+-- (From our first version.)
 function SaLoadObject.componentsOf(object)
     if object.components ~= nil then
         return object.components
@@ -82,7 +82,7 @@ function SaLoadObject.nameOf(object)
 end
 
 -- ---------------------------------------------------------------------------------------------------------
--- Step 4: what loading needs (carried over from the old mod unless said otherwise)
+-- Step 4: what loading needs (from our first version unless said otherwise)
 
 -- Every vehicle the game has (pallets are vehicles).
 function SaLoadObject.allVehicles()
@@ -108,7 +108,7 @@ end
 
 -- A pallet is recognised by what it is (the specializations the game gives one: pallet, mountable, fillUnit, and a
 -- size), not by its file name, so base game pallets, big bags and every mod's pallets count. A bale counts when it
--- has a size. (Carried over without the old "restart first" check for bales.)
+-- has a size. (From our first version, without the old "restart first" check for bales.)
 function SaLoadObject.isLoadable(object)
     if object == nil then
         return false
@@ -166,7 +166,7 @@ function SaLoadObject.sizeOf(object, onEnd)
 end
 
 -- A load object's box in its own axes, however it lies: the box's middle from the node, and half its size along the
--- node's x, y and z. (Carried over; used from step 5, the deck search, and step 7, the drop check.)
+-- node's x, y and z. (From our first version; used from step 5, the deck search, and step 7, the drop check.)
 function SaLoadObject.localBox(object)
     if object.size ~= nil then
         local size = object.size
@@ -204,7 +204,7 @@ function SaLoadObject.fillTypeTitle(index)
 end
 
 -- Whether trailer may take this thing now. Returns true, or false and why (for the log).
--- (Carried over: isFreePallet. New, from the base game's AutoLoader:getIsValidAutoLoaderObject [read 2026-12-07]: the
+-- (From our first version: isFreePallet. New, from the base game's AutoLoader:getIsValidAutoLoaderObject [read 2026-12-07]: the
 -- farm check, so another farm's pallets and bales are never taken. A big bag hooked on to a vehicle is not free.)
 function SaLoadObject.isFreeFor(object, trailer)
     local node = object ~= nil and SaLoadObject.nodeOf(object) or nil
@@ -246,7 +246,7 @@ end
 
 -- The kind of a thing: its file name; for a bale its file (one per size) and, for a round bale, how it lies. Each
 -- size is its own kind, so bales of different sizes load together in rows of their own. The stack step, the shape and
--- the rows all go by this key. (Carried over: stepKey.)
+-- the rows all go by this key. (From our first version: stepKey.)
 function SaLoadObject.kindOf(object, onEnd)
     if object.configFileName == nil and SaLoadObject.isBale(object) then
         local name = tostring(object.xmlFilename):match("([^/\\]+)$") or "bale"
@@ -278,7 +278,7 @@ local function settingsFile(name)
 end
 
 -- Writes name -> value pairs as <simpleAutoload><(element) file=".." (attribute)=".."/></simpleAutoload>, sorted by
--- name (the old mod's format, so its files can be copied over).
+-- name (our first version's format, so its files can be copied over).
 local function writePairs(fileName, xmlName, element, attribute, values, format)
     local filename = settingsFile(fileName)
     if filename == nil then
@@ -354,7 +354,7 @@ end
 
 -- The distance from one thing's base to the base of another of its kind resting on it: learned by saCalibrate and
 -- kept per kind, else its box height plus 1 cm. Only pallets that sink into each other, like Hand Pick & Prune's
--- buckets, need saCalibrate. (Carried over: stackStepFor.)
+-- buckets, need saCalibrate. (From our first version: stackStepFor.)
 function SaLoadObject.stackStepFor(object, onEnd)
     SaLoadObject.ensureSettings()
     local step = SaLoadObject.stackSteps[SaLoadObject.kindOf(object, onEnd)]
@@ -367,7 +367,7 @@ end
 
 -- Scans one pallet's top: rays straight down onto it on a 5 x 5 grid over its box. A flat top is hit near its highest
 -- point almost everywhere; a bathtub only on its rim. Returns "flat" or "odd" and a short text with the numbers, or nil
--- and why when too few rays hit it to tell. (Carried over: SA.scanShape.)
+-- and why when too few rays hit it to tell. (From our first version: SA.scanShape.)
 function SaLoadObject.scanShape(object)
     local size, root = object.size, object.rootNode
     if size == nil or root == nil or not entityExists(root) then
@@ -410,7 +410,7 @@ end
 -- The shape of a thing's kind, "flat" (things can stand on it) or "odd" (only its own kind on it, and it goes on top):
 -- what was saved or set, else the built-in list, else a scan (saved once it works). A kind that cannot be scanned
 -- counts as flat. A bale is known without a scan: a square bale and a round bale on end are flat, a round bale on
--- its side is odd. (Carried over: SA.shapeOf.)
+-- its side is odd. (From our first version: SA.shapeOf.)
 -- New: a thing with more than one physics part (a big bag) is "flat" without a scan (its loops would spoil the scan;
 -- nothing is stacked on it anyway, see SaConfig.CLOSED_TOP).
 function SaLoadObject.shapeOf(object, onEnd)

@@ -26,7 +26,7 @@ Turn the pickup on, drive past pallets and bales, and they load onto your traile
 
 ## Before you remove this mod
 
-**Unload every trailer and save first.** Only this mod saves the load on a trailer, so without it that load is gone.
+**Unload every trailer and save first.** Items on a trailer are saved only by this mod, so without it, they are gone. If that happens, don't save: quit, turn the mod back on and load again, and they will be back.
 
 ## Keys
 
@@ -61,11 +61,14 @@ Empty the trailer, then press Left Ctrl + B. U and Insert choose the part to cha
 
 You can use both mods. Universal Autoload keeps its trailers until you press Left Ctrl + U on an empty trailer. That switches Universal Autoload off on that one trailer, and pressing it again gives the trailer back. Loading areas you set up in Universal Autoload are used here too.
 
+Universal Autoload is made by loki_79. Simple Autoload is a separate mod with its own code, and is not made or supported by loki_79.
+
 Trailers that use Simple Autoload also show up in Supreme Autoload.
 
 ## Known issues
 
 - The load does not weigh anything on the trailer yet.
+- Close the rear doors before you unload to the side. Open doors are in the way.
 - Two autoload trailers behind one tractor: select the trailer you want first, then use its keys.
 - If a trailer that tips is hitched too, I stays its tip key. Select the autoload trailer first, or press U and then I.
 - Left Ctrl + B is also the game's key for turning on all implements. While you have one hitched that can be turned on, the key stays with the game.

@@ -1,6 +1,6 @@
 -- Simple Autoload: adjusting a trailer's loading area from the cab (Ctrl+B, BUILD_PLAN step 9).
 --
--- A new, simpler editor, not the old mod's: it never touches the camera or the mouse, and it uses only keys of its
+-- A new, simpler editor, not our first version's: it never touches the camera or the mouse, and it uses only keys of its
 -- own while it is open. The player picks a part of the area and makes it bigger or smaller; the numbers are shown
 -- large at the bottom of the screen, next to what the mod measured on the trailer, so nothing has to be judged by eye.
 --
@@ -372,6 +372,8 @@ function SaAdjust.registerKeys(vehicle)
     if not SaUnload.foldsWithX(vehicle) then
         keys[#keys + 1] = { InputAction.IMPLEMENT_EXTRA2, SaAdjust.actionEventCancel, "sa_adjustKeyCancel", false, "cancel" }
     end
+    -- (U is ours while the editor is open, curtains open or not)
+    SaSpec.takeTipSideKey(vehicle)
     local missing = {}
     for _, key in ipairs(keys) do
         if key[1] ~= nil then

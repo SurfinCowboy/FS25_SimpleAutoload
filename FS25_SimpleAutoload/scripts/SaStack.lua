@@ -1,4 +1,4 @@
--- Simple Autoload: where the next thing goes on the deck (BUILD_PLAN step 4; the old mod's RectStack, carried over).
+-- Simple Autoload: where the next thing goes on the deck (BUILD_PLAN step 4; our first version's RectStack).
 --
 -- This file calls no game function, so plain Lua can run it outside the game (the offline tests do). Drawing the
 -- stack needs the game and is in dev\SaDev.lua.
@@ -21,7 +21,7 @@
 --    the deck.
 --  * round bales lying on their side go in the groove between two below them (findGroovePosition).
 --
--- Carried over unchanged (only RectStack became SaStack): new, reset, setForeign, add, findGroovePosition,
+-- From our first version, unchanged (only RectStack became SaStack): new, reset, setForeign, add, findGroovePosition,
 -- surfaceAt, rowAllows, findRowPosition, and the helpers topFor, slotGroove, slotSolidTop, sortedUnique.
 
 SaStack = SaStack or {}
@@ -182,7 +182,7 @@ SaStack.topFor = topFor
 
 -- The groove (see SaStack:add) of a held round bale lying on its side, from its slot: its height is its diameter,
 -- and a turned one (axis across the trailer) has its neighbours along z. nil for anything else.
--- (Carried over; the slot's turn about the up axis is slot.ry here, the old slot.yaw.)
+-- (From our first version; the slot's turn about the up axis is slot.ry here, the old slot.yaw.)
 function SaStack.slotGroove(slot)
     if slot.rough and slot.kind ~= nil and string.find(slot.kind, "(on its side)", 1, true) ~= nil and (slot.height or 0) > 0 then
         return { dir = (slot.ry or slot.yaw or 0) ~= 0 and "z" or "x", d = slot.height }

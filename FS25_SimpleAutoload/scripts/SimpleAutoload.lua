@@ -58,7 +58,7 @@ end
 
 -- Once every vehicle type is known: the specialization goes on each type that has the base game's TensionBelts
 -- (BUILD_PLAN 3.1 rule 1). Which trailers of those types really get autoload is SaArea.qualifies, per vehicle.
--- (Carried over from the old mod's SA.injectSpecialization.)
+-- (From our first version's SA.injectSpecialization.)
 function SimpleAutoload.injectSpecialization()
     local specName = SaConfig.MOD_NAME .. ".simpleAutoload"
     local added = 0

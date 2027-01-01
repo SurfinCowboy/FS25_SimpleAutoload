@@ -7,7 +7,7 @@
 --   that id (vehicleSystem:getVehicleByUniqueId), as the base game's AutoLoader does.
 --   A bale is an item. The game saves it at its place relative to what it hangs on (Bale:saveToXMLFile uses
 --   getTranslation), and a held bale hangs on our level node, so the game's own save would put it in the wrong place.
---   So, as the base AutoLoader and the old mod do, a held bale is out of the game's item list
+--   So, as the base AutoLoader and our first version do, a held bale is out of the game's item list
 --   (SaLoadObject.setHeldSaving, called by SaHold.hold and SaHold.cleanupSlot) and the trailer saves it whole.
 --
 -- The rule that keeps a bale from being lost or doubled: a bale is out of the game's item list only while the
@@ -408,7 +408,7 @@ local function existingBale(entry)
 end
 
 -- Make a bale of an entry again, loose, at the world place it was saved at (Bale.new, loadFromConfigXML with the saved
--- unique id, applyBaleAttributes, register: the steps of Bale:loadFromXMLFile and of the old mod's loadHeldBales).
+-- unique id, applyBaleAttributes, register: the steps of Bale:loadFromXMLFile and of our first version's loadHeldBales).
 -- It is in the game's own saving until SaHold.hold takes it out. Returns the bale or nil.
 function SaSave.makeBale(vehicle, entry)
     local attributes = entry.attributes

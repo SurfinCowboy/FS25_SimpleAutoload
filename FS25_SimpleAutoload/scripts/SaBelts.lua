@@ -4,7 +4,7 @@
 -- it (getObjectToMount: one overlapBox) and, on the server, ties each thing to the trailer with a joint whose turns
 -- and shifts are all on a spring (1000, damping 10), at the place the thing is at that moment (lockTensionBeltObject).
 -- A thing this mod holds is held still (kinematic, SaHold), and must never be tied to the trailer as well: a sprung
--- joint to a body that cannot move is the "frozen body" the old mod warned about.
+-- joint to a body that cannot move is the "frozen body" our first version warned about.
 --
 -- What this file does since 0.9.2.0 (Surfin, 2026-12-24; SaConfig.BELTS_TAKE_LOAD = false):
 --   fastening   the belt closes at once over what the mod holds, and the mod goes on holding it (never tied:
@@ -29,7 +29,7 @@
 -- Every belt function does nothing on a trailer without belts (one that qualified through its loadAreas.xml entry):
 -- SaBelts.has is false there. The fill bar still counts what such a trailer holds.
 --
--- Carried over from the old mod (by name): hookBelts (now the overwritten functions in SaSpec), hookFillBar,
+-- From our first version (by name): hookBelts (now the overwritten functions in SaSpec), hookFillBar,
 -- rememberStrapped (remember), SA.hasStrapped (hasStrapped), SA.beforeBeltsFastened (overSetActive),
 -- SA.takeBackStrapped (reconcile), SA.unloadStrapped (offForUnload), SA.takeOverDeck (takeOverDeck),
 -- SA.beltsHoldLoad (holdsLoad), beltsFastened (anyFastened), SA.addFillLevels (addFillLevels).
@@ -633,7 +633,7 @@ end
 
 -- Things on the deck the mod does not hold (strapped by hand), held where they lie, lowest first: each on a level at
 -- the height of its base, at its own spot and turn. Never one whose footprint overlaps a held thing or one already
--- taken over at about the same height (the old mod took those too, and the third strapping wiggled: held off its
+-- taken over at about the same height (our first version took those too, and the third strapping wiggled: held off its
 -- place and pressed into a neighbour). Returns how many were taken. Server only. (Old: SA.takeOverDeck.)
 SaBelts.SAME_HEIGHT = 0.1
 SaBelts.OVERLAP_EPS = 0.02

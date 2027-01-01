@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="113">
     <author>Surfin Cowboy Modding</author>
-    <version>0.9.3.3</version>
+    <version>0.9.3.5</version>
     <title>
         <en>Simple Autoload</en>
     </title>
@@ -13,7 +13,7 @@ It works, but it has not been tried with every trailer, pallet and map. Back up 
 Latest version not tested on servers. Earlier versions were.
 
 BEFORE YOU REMOVE THIS MOD
-Unload every trailer and save first. Only this mod saves the load on a trailer, so without it that load is gone.
+Unload every trailer and save first. Items on a trailer are saved only by this mod, so without it, they are gone. If that happens, don't save: quit, turn the mod back on and load again, and they will be back.
 
 WHAT IT DOES
 - Loads pallets, big bags and bales while you drive past them. Pickup switches itself off when nothing more fits.
@@ -43,12 +43,14 @@ Empty the trailer, then press Left Ctrl + B. U and Insert choose the part to cha
 
 WITH UNIVERSAL AUTOLOAD
 You can use both mods. Universal Autoload keeps its trailers until you press Left Ctrl + U on an empty trailer. That switches Universal Autoload off on that one trailer, and pressing it again gives the trailer back. Loading areas you set up in Universal Autoload are used here too.
+Universal Autoload is made by loki_79. Simple Autoload is a separate mod with its own code, and is not made or supported by loki_79.
 
 WITH SUPREME AUTOLOAD
 Trailers that use Simple Autoload also show up in Supreme Autoload.
 
 KNOWN ISSUES
 - The load does not weigh anything on the trailer yet.
+- Close the rear doors before you unload to the side. Open doors are in the way.
 - Two autoload trailers behind one tractor: select the trailer you want first, then use its keys.
 - If a trailer that tips is hitched too, I stays its tip key. Select the autoload trailer first, or press U and then I.
 - Left Ctrl + B is also the game's key for turning on all implements. While you have one hitched that can be turned on, the key stays with the game.

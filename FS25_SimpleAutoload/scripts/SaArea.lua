@@ -10,7 +10,7 @@
 --   3. detection from the trailer's belts and rays at its deck (not written anywhere: it runs again each time);
 --   4. nothing: the trailer is "not available (no loading area)".
 --
--- Carried over from the old mod: detectArea (now SaArea.detect), castAtTrailer, ualSettingsFile, loadUalAreas (now
+-- From our first version: detectArea (now SaArea.detect), castAtTrailer, ualSettingsFile, loadUalAreas (now
 -- SaArea.loadUal), ualConfigMatches (changed, see there), ualAreaFor (changed: no blind fallback). Rewritten for the
 -- new loadAreas.xml format: loadAreaAdjust / saveAreaAdjust (now loadEntries / saveEntries). applyAdjust is gone:
 -- the file holds the area itself, not offsets from a detected one.
@@ -95,7 +95,7 @@ function SaArea.same(a, b)
 end
 
 -- Where a level's node goes for things whose base is `base` metres above the floor (SaHold.getLevel): the area's
--- corner at its rear and its -x side (the old mod's getLevel), in the trailer's root-node frame. nil when the trailer has no area.
+-- corner at its rear and its -x side (our first version's getLevel), in the trailer's root-node frame. nil when the trailer has no area.
 -- Step 4 places the load in the level's frame from this corner.
 function SaArea.levelPlace(vehicle, base)
     local spec = SaSpec.get(vehicle)
@@ -208,7 +208,7 @@ end
 -- UAL's settings file (modSettings/UniversalAutoload.xml), read as data only (BUILD_PLAN 1). Per vehicle file: one or
 -- more configurations (selectedConfigs "ALL", or numbers like "2|1" with useConfigName), each with one or more
 -- loadingArea (offset "x y z" = the middle of the area's floor in the trailer's frame, width, length, height).
--- Simple Autoload has one area per trailer, so the largest is taken. (Carried over: ualSettingsFile, loadUalAreas.)
+-- Simple Autoload has one area per trailer, so the largest is taken. (From our first version: ualSettingsFile, loadUalAreas.)
 
 -- (each run of this file, a saReload too, reads UAL's file again on next use)
 SaArea.ual = nil
@@ -292,15 +292,15 @@ end
 --     base vehicle in the test UAL file: the Lizard multi-purpose truck "3" is its "loading wagon" set and UAL marks it
 --     a bale trailer; the Brantner DD 24073 and Salek ANS 1900 "1" are their "loading wagon" sets, the only ones with
 --     belts; the CV Series' set 1 (box) is 1.98 m wide inside, set 2 (flatbed) 2.34 m, as UAL's areas are. Four of
---     those vehicles have no "design" configuration at all, so the old mod's reading ("design") could never fit them.
+--     those vehicles have no "design" configuration at all, so our first version's reading ("design") could never fit them.
 --     The Riedler timber trailer's "ALL|2" with useConfigName "design" fits too: any set, design 2.
 --   * A vehicle whose shop item has no configuration sets: the number is compared with its "design" configuration
---     (the old mod's reading, which fitted the containers, the Scania, the drop deck and the Self-built Trailer in
+--     (our first version's reading, which fitted the containers, the Scania, the drop deck and the Self-built Trailer in
 --     the test save; those are mods whose XML was not read, so whether they have sets is not known).
 -- Which set a vehicle is: the base game's own answer, ConfigurationUtil.getClosestConfigurationSet (the set with the
 -- most configurations equal to the vehicle's; the shop's configure screen uses it the same way). [read 2026-12-07,
 -- ConfigurationUtil.lua and ShopConfigScreen.lua in gameSource_2026-12-04]
--- The old mod read "2|1" as enterablePassenger twice, so for the CV Series it never fitted and fell back.
+-- Our first version read "2|1" as enterablePassenger twice, so for the CV Series it never fitted and fell back.
 
 -- The vehicle's configuration set index, or nil (no sets in its shop item, or none close). Second value: whether its
 -- shop item has sets at all.
@@ -314,7 +314,7 @@ function SaArea.configSetIndex(vehicle)
     return set ~= nil and set.index or nil, true
 end
 
--- Whether a UAL configuration entry fits this vehicle. (Carried over: ualConfigMatches, with the reading above.)
+-- Whether a UAL configuration entry fits this vehicle. (From our first version: ualConfigMatches, with the reading above.)
 function SaArea.ualConfigMatches(vehicle, config)
     if config.selected == "ALL" then
         return true
@@ -375,7 +375,7 @@ function SaArea.ualAreaOf(config)
 end
 
 -- The loading area UAL's file has for this trailer: area and how it was chosen, or nil and why not.
--- Changed from the old mod: when no entry fits the trailer's configurations, there is no UAL area (the old mod took
+-- Changed from our first version: when no entry fits the trailer's configurations, there is no UAL area (our first version took
 -- the file's first entry, which gives a body the area of another body, and the import would make that permanent).
 -- New: an entry with UAL's autoload switched off (options#autoloadDisabled="true") gives no area either. Since the
 -- import lets a trailer in (rule 4b), importing it would turn on what the player turned off; without it the normal
@@ -414,7 +414,7 @@ function SaArea.importUal(vehicle, kind, area, how)
 end
 
 -- ---------------------------------------------------------------------------------------------------------
--- Detection from the trailer's own tension belts and a few rays (base game data and calls only). Carried over:
+-- Detection from the trailer's own tension belts and a few rays (base game data and calls only). From our first version:
 -- castAtTrailer, detectArea.
 --
 -- The belts (spec_tensionBelts.sortedBelts, start and end node each) say where a load goes, but only roughly: on
@@ -422,7 +422,7 @@ end
 -- centre and a first size, and rays at the trailer itself give the real deck height and where its walls are.
 
 -- The object a hit shape belongs to: the game keeps shape -> object in nodeToObject, on the shape or one of its
--- parents (the same walk as VehicleSystem:getVehicleByNodeId). (Carried over: vehicleOfNode.)
+-- parents (the same walk as VehicleSystem:getVehicleByNodeId). (From our first version: vehicleOfNode.)
 function SaArea.objectOfNode(node)
     while node ~= nil and node ~= 0 do
         local object = g_currentMission.nodeToObject[node]
@@ -555,7 +555,7 @@ end
 -- The rules
 
 -- Rule 2: a trailer that loads by itself the base game's way is left to its own loader (two loaders on one deck
--- would fight over the same bales). Returns what kind of loader it has, or nil. (Carried over from the old mod.)
+-- would fight over the same bales). Returns what kind of loader it has, or nil. (From our first version.)
 function SaArea.ownLoader(vehicle)
     if vehicle.spec_baleLoader ~= nil then
         return "bale loader"

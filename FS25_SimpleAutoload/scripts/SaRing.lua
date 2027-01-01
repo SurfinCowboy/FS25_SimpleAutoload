@@ -7,9 +7,9 @@
 -- trigger, collision group 0x20000000, mask 0x50000 = vehicles (pallets, bit 16) and loose objects (bales, bit 18)),
 -- sized and placed for each trailer.
 --
--- Carried over from the old mod (after_bales, 2026-11-12): findChild, trainFront, ringLayout (layout), ringSignature
+-- From our first version (after_bales, 2026-11-12): findChild, trainFront, ringLayout (layout), ringSignature
 -- (signature), createRing (create), SA.removeRing (remove), SA.onRingTrigger (onTrigger), SA.seedRing (seed),
--- SA.ensureRing (ensure), SA.ringSource (source). Seen working in the old mod's step 0 round: C1 to C5 and B7.
+-- SA.ensureRing (ensure), SA.ringSource (source). Seen working in our first version's step 0 round: C1 to C5 and B7.
 -- Changed: the ring lives in the trailer's state (spec.ring) and is only made on the server; the trailer's held list
 -- is spec.held.
 

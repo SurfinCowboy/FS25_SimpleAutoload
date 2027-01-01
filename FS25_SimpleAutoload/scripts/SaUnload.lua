@@ -19,12 +19,12 @@
 -- How a thing gets to the ground (server): let go the normal way (SaHold.release: unmountKinematic, or the big bag's
 -- parts path), then put at its spot the way SaHold.rescueFromLevel already does (out of physics, placed, back in),
 -- every part of a big bag at its offset from the bag (SaHold.partPoses). Things that stay on the trailer and stood on
--- something that went come down onto what is left (the old mod's settleGroup), held again at the lower level.
+-- something that went come down onto what is left (our first version's settleGroup), held again at the lower level.
 --
--- Carried over from the old mod (by name, much reduced): surfaceHeight, settleGroup, dropBlocker (now blocker),
+-- From our first version (by name, much reduced): surfaceHeight, settleGroup, dropBlocker (now blocker),
 -- objectName, applyUnloadChoice/cycleUnloadFilter (now the choice), unloadChoiceText, keyInfo (now in SaSpec.updateKeys),
 -- foldsWithX, foldKeyCancels, cancelFromFoldKey, foldKeyCancelText, drawUnload (now draw), and the Foldable wraps.
--- Not carried over (the mouse plan, not chosen): setFramePose's mouse use, frameLevel, moveHold, withFrameOnTrailer,
+-- Not taken from our first version (the mouse plan, not chosen): setFramePose's mouse use, frameLevel, moveHold, withFrameOnTrailer,
 -- frameClearOfTrailer, detachFrame, moveFrame, setGhost, collisionShapes, actionEventMove, applyPendingMove.
 
 SaUnload = SaUnload or {}
@@ -113,7 +113,7 @@ function SaUnload.fillTypesHeld(vehicle)
     return order, present
 end
 
--- The choice as words, for F1 and the log: "everything (22)" or "Straw (6), 16 stay". (Carried over:
+-- The choice as words, for F1 and the log: "everything (22)" or "Straw (6), 16 stay". (From our first version:
 -- unloadChoiceText.)
 function SaUnload.describeChoice(vehicle)
     local spec = SaSpec.get(vehicle)
@@ -230,7 +230,7 @@ end
 
 -- Height of the floor under a point: the terrain, or the top of a road, a building's floor or another vehicle that
 -- is not a pallet, if that is higher. The trailer's own train and its load are skipped. topY is where the ray starts,
--- above everything that matters. (Carried over: surfaceHeight, with roads and buildings added and the train skipped.)
+-- above everything that matters. (From our first version: surfaceHeight, with roads and buildings added and the train skipped.)
 function SaUnload.surfaceHeight(own, wx, wz, topY)
     local terrain = getTerrainHeightAtWorldPos(g_terrainNode, wx, 0, wz)
     if topY < terrain then
@@ -346,7 +346,7 @@ end
 -- In the way?
 
 -- A name for what was hit, for the notice and the log. Returns the text, and whether it is a text key (the player's
--- own machine turns it into words). (Carried over: objectName.)
+-- own machine turns it into words). (From our first version: objectName.)
 function SaUnload.nameOfHit(vehicle, own, object, node)
     if object ~= nil then
         if object == vehicle or own[object] then
@@ -366,7 +366,7 @@ end
 -- thing (UNLOAD_CHECK_INSET on each side, so merely touching the ground or a neighbour does not count), the way the
 -- game's pallet spawner checks a spot. The things this trailer holds are not counted (they are on the deck, not
 -- there); the trailer itself and its train are. Returns nil, or the name (and whether it is a text key), the node hit
--- and the thing whose spot it is. (Carried over: dropBlocker, with the train counted and fixed things added.)
+-- and the thing whose spot it is. (From our first version: dropBlocker, with the train counted and fixed things added.)
 function SaUnload.blocker(vehicle, placeNode, going, drops, shifts)
     local spec = SaSpec.get(vehicle)
     local held = {}
@@ -545,7 +545,7 @@ function SaUnload.setPose(vehicle, side, forward, turnDegrees, how)
     return true
 end
 
--- Ctrl+O while the outline is shown: the next fill type on the trailer, then everything. (Carried over:
+-- Ctrl+O while the outline is shown: the next fill type on the trailer, then everything. (From our first version:
 -- cycleUnloadFilter.)
 function SaUnload.cycleChoice(vehicle, how)
     local spec = SaSpec.get(vehicle)
@@ -772,7 +772,7 @@ end
 -- bounds (the deck's width and length, if given) where nothing reaches above where it was; else it stays.
 -- items: { object, slot, snap = { base, top, solidTop } }.
 -- Returns { [object] = { base, layer, top, solidTop, dx, dz } } (dx, dz: how far it rolled along the deck, 0 if not).
--- (Carried over: settleGroup; the roll is new.)
+-- (From our first version: settleGroup; the roll is new.)
 local MAX_ROLLS = 3
 local function restOn(me, placed, eps)
     local base, layer, over = 0, 1, {}
@@ -1028,7 +1028,7 @@ function SaUnload.drawAll()
 end
 
 -- ---------------------------------------------------------------------------------------------------------
--- Cancel on X, shared with the trailer's own fold key (carried over from the old mod)
+-- Cancel on X, shared with the trailer's own fold key (from our first version)
 --
 -- X (IMPLEMENT_EXTRA2) cancels, as on the base game's bale loader. Many trailers fold with X too (Foldable, whose
 -- default fold key is IMPLEMENT_EXTRA2; the Kögel lowers its side panels with it). The game lets only one event work

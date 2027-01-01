@@ -184,7 +184,7 @@ end
 -- was added in step 3: it needs a restart, grouped with step 2's)
 function SaSpec.registerEventListeners(vehicleType)
     for _, name in ipairs({ "onLoad", "onPostLoad", "onLoadEnd", "onDelete", "onUpdate", "onDraw",
-        "onRegisterActionEvents", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream" }) do
+        "onPreRegisterActionEvents", "onRegisterActionEvents", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, SaSpec)
     end
 end
@@ -291,7 +291,7 @@ function SaSpec.setPickup(vehicle, on, how)
     if on and SaUnload.isShown(vehicle) then
         return false, "sa_noticeUnloading"
     end
-    -- (step 8: no pickup under fastened belts - it grabbed things the belts were closing over in the old mod)
+    -- (step 8: no pickup under fastened belts - it grabbed things the belts were closing over in our first version)
     if on and SaBelts ~= nil and SaBelts.anyFastened(vehicle) then
         return false, "sa_noticeBeltsOn"
     end
@@ -700,7 +700,7 @@ function SaSpec.text(key)
 end
 
 -- Hand one key's text and on / off to the game, only when they change (setting them every frame makes the F1 help
--- redraw every frame and flicker). (Carried over from the old mod.)
+-- redraw every frame and flicker). (From our first version.)
 local function applyKey(spec, action, text, active)
     local event = spec.actionEvents[action]
     if event == nil then
@@ -785,6 +785,27 @@ function SaSpec.checkLoadKeys(vehicle)
         if vehicle.requestActionEventUpdate ~= nil then
             vehicle:requestActionEventUpdate()
         end
+    end
+end
+
+-- U on a trailer that has the key itself (the game's Trailer: which side tips, or on a Krone Profi Liner which curtain
+-- opens). The game names a key event after the action and the vehicle (InputEvent:makeId), so ours and the Trailer's
+-- have the same name, and the Trailer would keep using its old one: it switches the key off while a curtain is open
+-- (Trailer:onUpdate). So its event goes first, and is forgotten; it makes a new one the next time the keys are made.
+-- Without this U was dead in the editor with a curtain open (found in game 2027-01-01). [read 1.26]
+function SaSpec.takeTipSideKey(vehicle)
+    local trailer = vehicle.spec_trailer
+    if trailer ~= nil and trailer.actionEvents ~= nil then
+        vehicle:removeActionEvent(trailer.actionEvents, InputAction.TOGGLE_TIPSIDE)
+    end
+end
+
+-- Before any part of the vehicle makes its keys: ours go. Later would be too late, since our old U and the Trailer's new
+-- one have the same name, and clearing ours would take the Trailer's away.
+function SaSpec:onPreRegisterActionEvents()
+    local spec = SaSpec.get(self)
+    if self.isClient and spec ~= nil then
+        self:clearActionEventsTable(spec.actionEvents)
     end
 end
 
@@ -888,6 +909,7 @@ function SaSpec.registerUnloadKeys(vehicle)
             keys[#keys + 1] = { InputAction.IMPLEMENT_EXTRA2, SaSpec.actionEventCancel, "cancel key (X)", GS_PRIO_NORMAL }
         end
     end
+    SaSpec.takeTipSideKey(vehicle)
     for _, key in ipairs(keys) do
         local _, id = vehicle:addActionEvent(spec.actionEvents, key[1], vehicle, key[2], false, true, false, true, nil)
         if id ~= nil then
@@ -956,7 +978,7 @@ end
 
 -- The vehicle the local player is driving: the mission's controlledVehicle, or else the local player's current
 -- vehicle (which of the two the game fills in depends on the situation, so both are asked). nil on a machine with
--- no player. (Carried over from the old mod; used from step 5.)
+-- no player. (From our first version; used from step 5.)
 function SaSpec.drivenVehicle()
     local vehicle = g_currentMission ~= nil and g_currentMission.controlledVehicle or nil
     if vehicle == nil and g_localPlayer ~= nil and g_localPlayer.getCurrentVehicle ~= nil then

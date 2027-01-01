@@ -4,7 +4,7 @@
 -- the things it may take, and loads one of them with SaHold.loadNext (the step 4 code saLoad proved). When nothing it
 -- sees fits any more it switches its pickup off and counts as full (saIsFull).
 --
--- Carried over from the old mod (after_bales, 2026-11-12): the pickup part of SA.updateTrailer (update), isPickupHeight,
+-- From our first version (after_bales, 2026-11-12): the pickup part of SA.updateTrailer (update), isPickupHeight,
 -- foreignPallets (foreignOnDeck), palletsNear (candidates; reachCircle and inCircle only for the search without boxes),
 -- SA.cycleFilter (cycleFilter), SA.toggleBaleOrientation (setOrientation). The choosing part of the old loop is
 -- SaHold.loadNext since step 4.
@@ -162,7 +162,7 @@ function SaPickup.candidates(vehicle, onDeck)
             if fromBoxes ~= nil then
                 -- the boxes' list is trusted only near the boxes: an entry left behind (a report that never came) must
                 -- not load something the trailer drove away from. Within the boxes' outer bounds, give or take the
-                -- thing's own half diagonal. (Departure from the old mod, 2026-12-11: outside them it is skipped for
+                -- thing's own half diagonal. (Departure from our first version, 2026-12-11: outside them it is skipped for
                 -- this look but stays listed; it comes off the list when the boxes report it leaving. Dropping it
                 -- lost things still touching a box, which the engine does not report again while they stay.)
                 local size = SaLoadObject.sizeOf(object)
