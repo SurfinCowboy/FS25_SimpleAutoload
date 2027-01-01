@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <!-- key names shown in the game's controls menu -->
+        <text name="input_SA_FILTER_FILL_TYPE" text="Autoload pickup filter (fill type)"/>
+        <text name="input_SA_ADJUST_AREA" text="Adjust load area"/>
+        <text name="input_SA_ADJUST_MORE" text="Adjust load area: bigger"/>
+        <text name="input_SA_ADJUST_LESS" text="Adjust load area: smaller"/>
+        <text name="input_SA_BALE_ORIENTATION" text="Round bales: on end / on their side"/>
+
+        <text name="input_SA_SWITCH_MOD" text="Switch trailer: Simple Autoload / Universal Autoload"/>
+
+        <!-- F1 help lines -->
+        <text name="sa_switchToSimple" text="Use Simple Autoload on this trailer"/>
+        <text name="sa_switchToUal" text="Use Universal Autoload on this trailer"/>
+        <text name="sa_pickupOn" text="Autoload pickup on"/>
+        <text name="sa_pickupOff" text="Autoload pickup off"/>
+        <text name="sa_filter" text="Autoload pickup filter: %s"/>
+        <text name="sa_balesOnEnd" text="Round bales: on end (switch)"/>
+        <text name="sa_balesOnSide" text="Round bales: on their side (switch)"/>
+        <text name="sa_unloadShow" text="Unload: choose a place"/>
+        <text name="sa_unloadPlace" text="Unload place: %s (next)"/>
+        <text name="sa_unloadGo" text="Unload: %s"/>
+        <text name="sa_unloadWhat" text="What to unload: %s"/>
+        <text name="sa_unloadCancel" text="Cancel unloading"/>
+        <text name="sa_placeLeft" text="left side"/>
+        <text name="sa_placeRight" text="right side"/>
+        <text name="sa_placeRear" text="behind"/>
+        <text name="sa_placeDeck" text="on the deck (let go)"/>
+        <text name="sa_placeCustom" text="set place"/>
+        <text name="sa_unloadEverything" text="everything"/>
+        <text name="sa_unloadStay" text="stay"/>
+
+        <!-- the loading area editor (Ctrl+B): its F1 lines, then the lines on the screen -->
+        <text name="sa_adjustOpen" text="Adjust the loading area"/>
+        <text name="sa_adjustKeyMore" text="Loading area: bigger / higher"/>
+        <text name="sa_adjustKeyLess" text="Loading area: smaller / lower"/>
+        <text name="sa_adjustKeyNext" text="Loading area: next part"/>
+        <text name="sa_adjustKeyPrevious" text="Loading area: previous part"/>
+        <text name="sa_adjustKeySave" text="Loading area: save"/>
+        <text name="sa_adjustKeyReset" text="Loading area: back to automatic (press twice)"/>
+        <text name="sa_adjustKeyCancel" text="Loading area: cancel"/>
+        <text name="sa_adjustWidth" text="Width: %.2f m"/>
+        <text name="sa_adjustFront" text="Front end: length %.2f m"/>
+        <text name="sa_adjustRear" text="Back end: length %.2f m"/>
+        <text name="sa_adjustLeft" text="Left side: width %.2f m"/>
+        <text name="sa_adjustRight" text="Right side: width %.2f m"/>
+        <text name="sa_adjustHeight" text="Load height: %.2f m"/>
+        <text name="sa_adjustFloor" text="Floor height: %.2f m"/>
+        <text name="sa_adjustSame" text="Same as the measured deck"/>
+        <text name="sa_adjustPast" text="%.2f m past the measured deck"/>
+        <text name="sa_adjustShort" text="%.2f m short of the measured deck"/>
+        <text name="sa_adjustWider" text="%.2f m wider than the measured deck"/>
+        <text name="sa_adjustNarrower" text="%.2f m narrower than the measured deck"/>
+        <text name="sa_adjustAbove" text="%.2f m above the measured deck"/>
+        <text name="sa_adjustBelow" text="%.2f m below the measured deck"/>
+        <text name="sa_adjustUnchanged" text="Not changed"/>
+        <text name="sa_adjustMore" text="%.2f m more than it was"/>
+        <text name="sa_adjustLess" text="%.2f m less than it was"/>
+        <text name="sa_adjustWhole" text="Width %.2f  length %.2f  load height %.2f  floor %.2f"/>
+
+        <!-- messages to the one player who pressed a key, when the server refused it -->
+        <text name="sa_noticeNoAccess" text="This trailer belongs to another farm"/>
+        <text name="sa_noticeNotAvailable" text="Autoload is not available on this trailer"/>
+        <text name="sa_noticeNowSimple" text="This trailer now uses Simple Autoload"/>
+        <text name="sa_noticeNowUal" text="This trailer now uses Universal Autoload"/>
+        <text name="sa_noticeSwitchEmpty" text="Empty the trailer, belts off and loading off, then switch"/>
+        <text name="sa_noticeSwitchNotAllowed" text="You are not allowed to switch this trailer"/>
+        <text name="sa_noticeAdjustEmpty" text="Empty the trailer and take the belts off first"/>
+        <text name="sa_noticeAdjustSaved" text="Loading area saved for this kind of trailer"/>
+        <text name="sa_noticeAdjustNotSaved" text="Loading area changed, but it could not be saved to the file"/>
+        <text name="sa_noticeAdjustBad" text="That loading area is out of range: not saved"/>
+        <text name="sa_noticeAdjustCancelled" text="Loading area not changed"/>
+        <text name="sa_noticeAdjustResetAsk" text="Press again to go back to the automatic size"/>
+        <text name="sa_noticeAdjustReset" text="Loading area is automatic again"/>
+        <text name="sa_noticeAdjustNoAuto" text="No automatic size for this trailer: loading area kept"/>
+        <text name="sa_noticeFull" text="Autoload pickup off: nothing in reach fits on the trailer"/>
+        <text name="sa_noticeNothingHeld" text="Nothing on the trailer to unload"/>
+        <text name="sa_noticeChooseFirst" text="Choose an unload place first (U)"/>
+        <text name="sa_noticeStopFirst" text="Stop the trailer first, then unload"/>
+        <text name="sa_noticeUnloading" text="Finish or cancel the unload first"/>
+        <text name="sa_noticeBeltsOn" text="Unfasten the tension belts first"/>
+        <text name="sa_noticeBeltsMoved" text="The load moved when let go: held again, belts not fastened"/>
+        <text name="sa_noticeBlocked" text="Can't unload there: %s is in the way"/>
+        <text name="sa_noticeUnloaded" text="Unloaded %s - autoload pickup is off"/>
+        <text name="sa_supremePickupOn" text="Switch autoload pickup off first (B)"/>
+        <text name="sa_supremeAdjusting" text="Save or cancel the loading area first"/>
+        <text name="sa_supremeFilter" text="excluded by the filter on this trailer (Ctrl+O)"/>
+        <text name="sa_supremeOtherTrailer" text="those bales are on another trailer"/>
+        <text name="sa_supremeOnDeck" text="those bales already lie on this trailer"/>
+        <text name="sa_supremeNotUpright" text="the trailer is not upright"/>
+        <text name="sa_blockerTrain" text="the trailer or its tractor"/>
+        <text name="sa_blockerFixed" text="a wall, building or tree"/>
+    </texts>
+</l10n>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="113">
+    <author>Surfin Cowboy Modding</author>
+    <version>0.9.3.3</version>
+    <title>
+        <en>Simple Autoload</en>
+    </title>
+    <description>
+        <en><![CDATA[Do you ever get tired of loading pallets and bales one at a time? Turn the pickup on, drive past them, and they load onto your trailer in neat rows. Then press one key to unload the whole load beside the trailer, behind it, or right on the deck.
+
+THIS IS A BETA
+It works, but it has not been tried with every trailer, pallet and map. Back up your savegame first. If something goes wrong, please report it and include your log.txt.
+Latest version not tested on servers. Earlier versions were.
+
+BEFORE YOU REMOVE THIS MOD
+Unload every trailer and save first. Only this mod saves the load on a trailer, so without it that load is gone.
+
+WHAT IT DOES
+- Loads pallets, big bags and bales while you drive past them. Pickup switches itself off when nothing more fits.
+- Stacks the load in rows and layers. Pallets and bales of different sizes can share a trailer.
+- Holds the load in place while you drive, with or without the tension belts on.
+- Unloads everything with one key, and remembers the side you used last on each trailer. The F1 menu shows which side it will be.
+- Unloads nothing if something is in the way, and tells you what it is.
+- Saves the load with your savegame.
+- Made for multiplayer too, also on a dedicated server. Every player needs the mod.
+
+WHICH TRAILERS
+Trailers with tension belts, from the base game and from mods. Trailers that also carry loose goods such as grain, log trailers, and trailers with their own loader are left out on purpose.
+
+KEYS
+All keys can be changed in the controls menu. B, U, I and X are the game's own keys for implements and tipping, so changing those changes them for the game too.
+- B: pickup on or off
+- I: unload at the side used last (stop the trailer first)
+- U: show the unload place as an outline, press again for the next place: left, right, behind, on the deck. Then I unloads there
+- X: cancel the outline
+- Left Ctrl + O: choose what to pick up. While the outline is shown: choose what to unload
+- Insert: lay round bales on their side or stand them on end
+- Left Ctrl + B: adjust the loading area of this kind of trailer
+- Left Ctrl + U: switch this trailer between Simple Autoload and Universal Autoload
+
+ADJUSTING THE LOADING AREA
+Empty the trailer, then press Left Ctrl + B. U and Insert choose the part to change. Left Ctrl with + or - makes it bigger or smaller. Left Ctrl + B saves, X cancels, and Left Ctrl + O pressed twice goes back to the automatic size. It is saved for every trailer of that kind.
+
+WITH UNIVERSAL AUTOLOAD
+You can use both mods. Universal Autoload keeps its trailers until you press Left Ctrl + U on an empty trailer. That switches Universal Autoload off on that one trailer, and pressing it again gives the trailer back. Loading areas you set up in Universal Autoload are used here too.
+
+WITH SUPREME AUTOLOAD
+Trailers that use Simple Autoload also show up in Supreme Autoload.
+
+KNOWN ISSUES
+- The load does not weigh anything on the trailer yet.
+- Two autoload trailers behind one tractor: select the trailer you want first, then use its keys.
+- If a trailer that tips is hitched too, I stays its tip key. Select the autoload trailer first, or press U and then I.
+- Left Ctrl + B is also the game's key for turning on all implements. While you have one hitched that can be turned on, the key stays with the game.
+- Pickup can take loose pallets or bales off another trailer parked right beside yours.
+- If you chose one product to pick up and there is none nearby, no message tells you so.
+- English only for now.
+
+If you tested this mod as FS25_SimpleAutoload, swap the old zip for this one before you start the game, and never use both. Unload your trailers and save first, to be safe. Your loading areas are carried over.]]></en>
+    </description>
+    <iconFilename>icon_SimpleAutoload.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <l10n filenamePrefix="language/l10n"/>
+    <extraSourceFiles>
+        <sourceFile filename="scripts/SimpleAutoload.lua"/>
+    </extraSourceFiles>
+    <actions>
+        <action name="SA_FILTER_FILL_TYPE" category="VEHICLE" axisType="HALF" ignoreComboMask="false"/>
+        <action name="SA_ADJUST_AREA" category="VEHICLE" axisType="HALF" ignoreComboMask="false"/>
+        <action name="SA_ADJUST_MORE" category="VEHICLE" axisType="HALF" ignoreComboMask="false"/>
+        <action name="SA_ADJUST_LESS" category="VEHICLE" axisType="HALF" ignoreComboMask="false"/>
+        <action name="SA_BALE_ORIENTATION" category="VEHICLE" axisType="HALF" ignoreComboMask="false"/>
+        <action name="SA_SWITCH_MOD" category="VEHICLE" axisType="HALF" ignoreComboMask="false"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="SA_FILTER_FILL_TYPE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_o"/>
+        </actionBinding>
+        <actionBinding action="SA_ADJUST_AREA">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_b"/>
+        </actionBinding>
+        <actionBinding action="SA_ADJUST_MORE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_equals"/>
+        </actionBinding>
+        <actionBinding action="SA_ADJUST_LESS">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_minus"/>
+        </actionBinding>
+        <actionBinding action="SA_BALE_ORIENTATION">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_insert"/>
+        </actionBinding>
+        <actionBinding action="SA_SWITCH_MOD">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_u"/>
+        </actionBinding>
+    </inputBinding>
+</modDesc>
