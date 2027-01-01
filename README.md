@@ -68,7 +68,7 @@ Trailers that use Simple Autoload also show up in Supreme Autoload.
 ## Known issues
 
 - The load does not weigh anything on the trailer yet.
-- Close the rear doors before you unload to the side. Open doors are in the way.
+- Krone Profi Liner: close the rear doors before you unload to the side. Open doors are in the way.
 - Two autoload trailers behind one tractor: select the trailer you want first, then use its keys.
 - If a trailer that tips is hitched too, I stays its tip key. Select the autoload trailer first, or press U and then I.
 - Left Ctrl + B is also the game's key for turning on all implements. While you have one hitched that can be turned on, the key stays with the game.
