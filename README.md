@@ -8,8 +8,6 @@ By Surfin Cowboy Modding.
 
 **Use only that link.** The green "Code" button and the "Source code" files on the release page do not work as a mod.
 
-The link starts working with the first public release. Until then the mod is in testing.
-
 ## What it does
 
 Turn the pickup on, drive past pallets and bales, and they load onto your trailer in neat rows. Then press one key to unload the whole load beside the trailer, behind it, or right on the deck.
