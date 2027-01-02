@@ -84,6 +84,10 @@ Open the [Issues page](https://github.com/SurfinCowboy/FS25_SimpleAutoload/issue
 
 Please add your `log.txt` from `Documents\My Games\FarmingSimulator2025`. Copy it **before you start the game again**, because the game replaces it every time it starts. The log can show your Windows user name and your list of mods, so look through it first if that matters to you.
 
+## Made with AI
+
+Surfin came up with this mod, decided how it should work and tested it in the game. The code was written with Claude, an AI made by Anthropic.
+
 ## Licence
 
 All rights reserved. You may play the mod, put the unchanged zip on your server and show it in videos and streams. Please don't upload it anywhere else, change and re-release it, or sell it: share a link to this page instead. The details are in [LICENSE](LICENSE).
